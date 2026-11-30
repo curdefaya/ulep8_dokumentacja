@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796055128.98851 "/home/fbedkowski/Documents/ulep8_dokumentacja/ulep_8_dokumentacja.tex" "ulep_8_dokumentacja.pdf" "ulep_8_dokumentacja" 1796055129.34538 0
+["pdflatex"] 1796055942.42878 "/home/fbedkowski/Documents/ulep8_dokumentacja/ulep_8_dokumentacja.tex" "ulep_8_dokumentacja.pdf" "ulep_8_dokumentacja" 1796055942.80587 0
   "/home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk" 1793745878.20792 28952 45bb8c811aa341cfd1c3f4d7afa89c59 ""
   "/home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk" 1793745878.5946 31928 7f574994dde2929b86b7e36fb9d9b97c ""
   "/home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk" 1793745878.7886 40112 9ef92c25efa867053b565dc92c25dede ""
@@ -165,13 +165,13 @@
   "profilowe/piotr_pilecki.jpeg" 1796048134.55093 8477 27b43e5b0bae2fd597aa587bf435093e ""
   "profilowe/zuzanna_bartowiak.jpeg" 1796048162.2756 6100 74031eb77b0925cfa30c4dba05ba0c9b ""
   "src/kadlub.png" 1796047164.60878 200691 00105bbbc0262fc63fc34b7e899f1881 ""
-  "src/kadlub_b.jpeg" 1796055019.81722 23647 ef200f7a18927360a99712faed341cfa ""
-  "src/kadlub_b_bok.jpeg" 1796055041.88501 20890 c5727233f5a55646bb84de1639057f5b ""
-  "src/kadlub_b_gora.jpeg" 1796055049.12095 24659 a321037a20fd1c3ec690e31fdaf0bb76 ""
-  "ulep_8_dokumentacja.aux" 1796055129.30133 3178 55b14e897346bb6762aaf1accf9ba901 "pdflatex"
-  "ulep_8_dokumentacja.out" 1796055129.30133 2025 03599cdfa0ac9e91c830118814bc472e "pdflatex"
+  "src/kadlub_b.jpeg" 1796055939.90315 31737 00d85b35026e11ce3a8e87ec86262a47 ""
+  "src/kadlub_b_bok.jpeg" 1796055928.02823 18595 8af646e3ea7c8599cd63a423904ba611 ""
+  "src/kadlub_b_gora.jpeg" 1796055932.6302 27675 2e1ba85fefdd7d3e9697711f381a3088 ""
+  "ulep_8_dokumentacja.aux" 1796055942.76013 3178 55b14e897346bb6762aaf1accf9ba901 "pdflatex"
+  "ulep_8_dokumentacja.out" 1796055942.76013 2025 03599cdfa0ac9e91c830118814bc472e "pdflatex"
   "ulep_8_dokumentacja.tex" 1796055128.84056 13316 97422b26e83837f3b88e7b2f18b81640 ""
-  "ulep_8_dokumentacja.toc" 1796055129.30213 1024 0e1fed564470659db5b9109d3294efa4 "pdflatex"
+  "ulep_8_dokumentacja.toc" 1796055942.7608 1024 0e1fed564470659db5b9109d3294efa4 "pdflatex"
   (generated)
   "ulep_8_dokumentacja.aux"
   "ulep_8_dokumentacja.log"
