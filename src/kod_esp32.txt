@@ -1,0 +1,261 @@
+#include <ESP32Servo.h>
+
+Servo rudderServo;
+Servo esc;
+Servo rev;
+
+// ---------- PINY (dokładnie jak w Twoim .ino) ----------
+const int RUDDER_PIN   = 25; // G25 -> sygnał PWM do serwa steru MG995
+const int ESC_PIN      = 26; // G26 -> biały przewód ESC (gaz)
+const int REV_PIN      = 27; // G27 -> żółty przewód ESC (reverse)
+
+const int RX_STEER_PIN = 33; // G33 -> kanał steru z odbiornika RC
+const int RX_THR_PIN   = 32; // G32 -> kanał gazu z odbiornika RC
+const int RX_REV_PIN   = 34; // G34 -> kanał przełącznika Reverse z odbiornika RC
+
+// ---------- ZAKRESY (mikrosekundy) ----------
+const int RUDDER_MIN_US = 600;  // lewo
+const int RUDDER_CTR_US = 1500; // środek / neutral
+const int RUDDER_MAX_US = 2400; // prawo
+
+const int ESC_MIN       = 1100; // stop / przód
+const int ESC_MAX       = 1940; // pełny gaz / reverse
+
+const int RX_MIN_US     = 1000;
+const int RX_CTR_US     = 1500;
+const int RX_MAX_US     = 2000;
+const int RX_STEER_DB   = 25;   // martwa strefa wokół środka steru
+const int RX_THR_DB     = 40;   // martwa strefa gazu
+
+const int FAILSAFE_US   = 1500; // pozycja steru przy braku sygnału z odbiornika
+const unsigned long SIGNAL_TIMEOUT_US = 100000; // 100 ms bez impulsu
+
+// Szybkość / płynność ruchu steru
+const int MAX_STEP_US = 120;
+const unsigned long STEP_INTERVAL_MS = 10;
+
+// ---------- ODCZYT RADIA (przerwania + mutex ESP32) ----------
+portMUX_TYPE mux = portMUX_INITIALIZER_UNLOCKED;
+
+volatile unsigned long riseSteerUs  = 0;
+volatile unsigned long pulseSteerUs = 0;
+volatile unsigned long lastSteerUs  = 0;
+
+volatile unsigned long riseThrUs    = 0;
+volatile unsigned long pulseThrUs   = 0;
+volatile unsigned long lastThrUs    = 0;
+
+volatile unsigned long riseRevUs    = 0;
+volatile unsigned long pulseRevUs   = 0;
+volatile unsigned long lastRevUs    = 0;
+
+void IRAM_ATTR onSteerChange() {
+  unsigned long now = micros();
+  if (digitalRead(RX_STEER_PIN)) {
+    riseSteerUs = now;
+  } else {
+    unsigned long w = now - riseSteerUs;
+    if (w > 800 && w < 2200) {
+      portENTER_CRITICAL_ISR(&mux);
+      pulseSteerUs = w;
+      lastSteerUs  = now;
+      portEXIT_CRITICAL_ISR(&mux);
+    }
+  }
+}
+
+void IRAM_ATTR onThrChange() {
+  unsigned long now = micros();
+  if (digitalRead(RX_THR_PIN)) {
+    riseThrUs = now;
+  } else {
+    unsigned long w = now - riseThrUs;
+    if (w > 800 && w < 2200) {
+      portENTER_CRITICAL_ISR(&mux);
+      pulseThrUs = w;
+      lastThrUs  = now;
+      portEXIT_CRITICAL_ISR(&mux);
+    }
+  }
+}
+
+void IRAM_ATTR onRevChange() {
+  unsigned long now = micros();
+  if (digitalRead(RX_REV_PIN)) {
+    riseRevUs = now;
+  } else {
+    unsigned long w = now - riseRevUs;
+    if (w > 800 && w < 2200) {
+      portENTER_CRITICAL_ISR(&mux);
+      pulseRevUs = w;
+      lastRevUs  = now;
+      portEXIT_CRITICAL_ISR(&mux);
+    }
+  }
+}
+
+// ---------- STAN ----------
+int currentServoUs     = RUDDER_CTR_US;
+int lastWrittenServoUs = -1;
+bool armed             = false;
+bool currentReverse    = false;
+bool pendingReverse    = false;
+bool switchingDir      = false;
+unsigned long dirSwitchStartMs = 0;
+
+unsigned long lastStepMs  = 0;
+unsigned long lastPrintMs = 0;
+
+int rxToServoMicroseconds(int rxUs) {
+  rxUs = constrain(rxUs, RX_MIN_US, RX_MAX_US);
+
+  if (abs(rxUs - RX_CTR_US) <= RX_STEER_DB) {
+    return RUDDER_CTR_US;
+  }
+
+  if (rxUs < RX_CTR_US) {
+    return map(rxUs, RX_MIN_US, RX_CTR_US - RX_STEER_DB, RUDDER_MIN_US, RUDDER_CTR_US);
+  } else {
+    return map(rxUs, RX_CTR_US + RX_STEER_DB, RX_MAX_US, RUDDER_CTR_US, RUDDER_MAX_US);
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+
+  // Wymuszenie trybu cyfrowego na wyjściach (odpina ewentualny DAC na G25/G26)
+  pinMode(RUDDER_PIN, OUTPUT);
+  digitalWrite(RUDDER_PIN, LOW);
+
+  pinMode(ESC_PIN, OUTPUT);
+  digitalWrite(ESC_PIN, LOW);
+
+  pinMode(REV_PIN, OUTPUT);
+  digitalWrite(REV_PIN, LOW);
+
+  pinMode(RX_STEER_PIN, INPUT);
+  pinMode(RX_THR_PIN, INPUT);
+  pinMode(RX_REV_PIN, INPUT);
+
+  // Jawna alokacja osobnych timerów sprzętowych ESP32 dla PWM
+  ESP32PWM::allocateTimer(0);
+  ESP32PWM::allocateTimer(1);
+  ESP32PWM::allocateTimer(2);
+  ESP32PWM::allocateTimer(3);
+
+  rudderServo.setPeriodHertz(50);
+  esc.setPeriodHertz(50);
+  rev.setPeriodHertz(50);
+
+  rudderServo.attach(RUDDER_PIN, 500, 2500);
+  rudderServo.writeMicroseconds(currentServoUs);
+  lastWrittenServoUs = currentServoUs;
+
+  esc.attach(ESC_PIN, 1000, 2000);
+  rev.attach(REV_PIN, 1000, 2000);
+
+  esc.writeMicroseconds(ESC_MIN);
+  rev.writeMicroseconds(ESC_MIN); // start w trybie Forward
+
+  // Przerwania podpinamy dopiero po konfiguracji timerów PWM
+  attachInterrupt(digitalPinToInterrupt(RX_STEER_PIN), onSteerChange, CHANGE);
+  attachInterrupt(digitalPinToInterrupt(RX_THR_PIN), onThrChange, CHANGE);
+  attachInterrupt(digitalPinToInterrupt(RX_REV_PIN), onRevChange, CHANGE);
+
+  Serial.println("LODKA RC GOTOWA (G25 ster, G26 gaz, G27 rev | RX: G33, G32, G34)");
+}
+
+void loop() {
+  unsigned long nowMs = millis();
+  unsigned long nowUs = micros();
+
+  portENTER_CRITICAL(&mux);
+  unsigned long pwSteer   = pulseSteerUs;
+  unsigned long lastSteer = lastSteerUs;
+
+  unsigned long pwThr     = pulseThrUs;
+  unsigned long lastThr   = lastThrUs;
+
+  unsigned long pwRev     = pulseRevUs;
+  unsigned long lastRev   = lastRevUs;
+  portEXIT_CRITICAL(&mux);
+
+  // --- 1. STER ---
+  bool steerOk = (lastSteer != 0) && ((nowUs - lastSteer) < SIGNAL_TIMEOUT_US);
+  int targetUs = FAILSAFE_US;
+
+  if (steerOk) {
+    targetUs = rxToServoMicroseconds((int)pwSteer);
+  }
+
+  if (nowMs - lastStepMs >= STEP_INTERVAL_MS) {
+    lastStepMs = nowMs;
+
+    if (MAX_STEP_US <= 0) {
+      currentServoUs = targetUs;
+    } else if (currentServoUs < targetUs) {
+      currentServoUs = min(currentServoUs + MAX_STEP_US, targetUs);
+    } else if (currentServoUs > targetUs) {
+      currentServoUs = max(currentServoUs - MAX_STEP_US, targetUs);
+    }
+
+    if (currentServoUs != lastWrittenServoUs) {
+      rudderServo.writeMicroseconds(currentServoUs);
+      lastWrittenServoUs = currentServoUs;
+    }
+  }
+
+  // --- 2. SILNIK + REVERSE ---
+  bool thrOk = (lastThr != 0) && ((nowUs - lastThr) < SIGNAL_TIMEOUT_US);
+  bool revOk = (lastRev != 0) && ((nowUs - lastRev) < SIGNAL_TIMEOUT_US);
+  int escOut = ESC_MIN;
+
+  if (thrOk) {
+    int vThr = constrain((int)pwThr, RX_MIN_US, RX_MAX_US);
+
+    if (!armed && vThr < RX_MIN_US + RX_THR_DB && nowMs > 3000) {
+      armed = true;
+      Serial.println("UZBROJONE");
+    }
+
+    bool wantReverse = false;
+    if (revOk && pwRev > 1500) {
+      wantReverse = true;
+    }
+
+    if (!switchingDir && wantReverse != currentReverse) {
+      switchingDir = true;
+      pendingReverse = wantReverse;
+      dirSwitchStartMs = nowMs;
+      escOut = ESC_MIN;
+    } else if (switchingDir) {
+      escOut = ESC_MIN;
+      if (nowMs - dirSwitchStartMs >= 300) {
+        currentReverse = pendingReverse;
+        rev.writeMicroseconds(currentReverse ? ESC_MAX : ESC_MIN);
+        switchingDir = false;
+      }
+    } else if (armed && vThr > RX_MIN_US + RX_THR_DB) {
+      escOut = map(vThr, RX_MIN_US + RX_THR_DB, RX_MAX_US, ESC_MIN, ESC_MAX);
+    }
+  } else {
+    escOut = ESC_MIN;
+    switchingDir = false;
+    currentReverse = false;
+    rev.writeMicroseconds(ESC_MIN);
+  }
+
+  esc.writeMicroseconds(escOut);
+
+  // --- 3. DIAGNOSTYKA ---
+  if (nowMs - lastPrintMs > 200) {
+    lastPrintMs = nowMs;
+    Serial.printf("stOk:%d stIn:%lu tgt:%d rud:%d | thrOk:%d revOk:%d thrIn:%lu revIn:%lu esc:%d dir:%s %s\n",
+                  steerOk, pwSteer, targetUs, currentServoUs,
+                  thrOk, revOk, pwThr, pwRev, escOut,
+                  currentReverse ? "REV" : "FWD",
+                  armed ? "" : "(nieuzbrojone)");
+  }
+
+  delay(5);
+}

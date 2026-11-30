@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{cmap}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{aghgreen}{RGB}{0,105,82}
+\definecolor{lightgray}{RGB}{245,247,246}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=aghgreen,
+    urlcolor=aghgreen,
+    pdftitle={Sprawozdanie z budowy łódki zdalnie sterowanej — Ulep},
+    pdfauthor={AGH Solar Boat}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{"Złota rybka"}
+\rhead{Ulep team 8}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlist[itemize]{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \centering
+    \vspace*{2.3cm}
+    \vspace{1.5cm}
+    {\color{aghgreen}\rule{\textwidth}{1.2pt}\par}
+    \vspace{0.6cm}
+    {\huge\bfseries Dokumentacja techniczna\par}
+    \vspace{0.35cm}
+    {\LARGE Budowa i uruchomienie łódki zdalnie sterowanej\par}
+    \vspace{0.5cm}
+    {\Large Ulep team 8\par}
+    {\Large "Złoty giętki wał (złota rybka)"\par}
+    \vspace{0.6cm}
+    {\color{aghgreen}\rule{\textwidth}{1.2pt}\par}
+    \vfill
+    \includegraphics[width=0.78\textwidth]{src/kadlub.png}
+    \vfill
+    {\large Dokumentacja projektu\par}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\tableofcontents
+\newpage
+
+\section{Projekt kadłuba i układu rufowego}
+Kadłub zaprojektowaliśmy w środowisku CAD jako smukłą jednostkę z wydzieloną
+przestrzenią na napęd i elektronikę. W części rufowej zaprojektowaliśmy ster
+oraz elementy podtrzymujące układ napędowy. Poniższe ilustracje przedstawiają
+ wizualizacje CAD, a nie fotografie gotowej łódki. Kadłub wykonaliśmy metodą infuzji. Bezpośrednio przed
+zawodami zmieniliśmy koncepcję wału.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{src/kadlub_b.jpeg}
+    \caption{Wizualizacja CAD kadłuba i układu rufowego}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{src/kadlub_b_gora.jpeg}
+    \caption{Widok z góry na kadłub, napęd i część rufową}
+\end{figure}
+
+\section{Napęd i zmiana konstrukcji}
+\subsection{Pierwotna koncepcja}
+Początkowo rozważaliśmy sztywny wał napędowy z silnikiem BLDC i śrubą
+umieszczoną za rufą. W trakcie prac zrezygnowaliśmy jednak z tego rozwiązania
+na rzecz wału giętkiego.
+
+\subsection{Rozwiązanie końcowe}
+W końcowej konfiguracji umieściliśmy giętki wał ze śrubą niżej niż płetwę
+sterową. Podparliśmy wał drutami przyspawanymi do konstrukcji. Dzięki temu
+śruba nie zasysała powietrza podczas pracy łódki. Poprowadziliśmy napęd pod
+płetwą sterową, zachowując możliwość sterowania kierunkiem.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{src/kadlub_b_bok.jpeg}
+    \caption{Wizualizacja CAD rufy i położenia steru względem układu napędowego}
+\end{figure}
+
+Do napędu wykorzystaliśmy silnik bezszczotkowy (BLDC) KAVAN C3536-1250.
+
+\section{Elektronika i podzespoły}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.27\textwidth}X}
+        \toprule
+        \textbf{Element} & \textbf{} \\
+        \midrule
+        Mikrokontroler & Wykorzystaliśmy ESP32 do odczytu sygnałów odbiornika i sterowania serwem oraz ESC. \\
+        Serwo steru & Zastosowaliśmy metalowe serwo MG995. \\
+        Regulator silnika & Zastosowaliśmy ESC 40 A z wbudowanym UBEC 5 V / 5 A. \\
+        Wyłącznik główny & Zastosowaliśmy samochodowy przekaźnik 4-pinowy 70 A, sterowany przełącznikiem. Przed pinami sterującymi dolutowaliśmy opornik 30 Ohm, aby obniżyć napięcie wchodzące do 12V. \\
+        Silnik & Wykorzystaliśmy silnik bezszczotkowy BLDC KAVAN C3536-1250. \\
+        Aparatura RC & Używaliśmy odbiornika RC oraz kontrolera Reely HR-6. \\
+        Akumulatory & Zastosowaliśmy dwa pakiety LiPo Plasma 3000 mAh, 20C, 2S, połączone szeregowo. \\
+        Połączenia prototypowe & Część elektroniki połączyliśmy na płytce stykowej typu soldering breadboard, a część przewodami zakończonymi złączami goldpin. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Zestawienie głównych podzespołów}
+\end{table}
+
+\subsection{Uproszczony schemat połączeń}
+Poniższy schemat pokazuje funkcjonalny układ zasilania i sterowania, który
+zastosowaliśmy. Zasilanie mocy z pakietów poprowadziliśmy przez wyłącznik
+przekaźnikowy do ESC. Wbudowany w ESC UBEC dostarczał 5 V do ESP32,
+odbiornika RC i serwa. Sygnały z odbiornika przekazywaliśmy do ESP32, które
+sterowało serwem i ESC. 
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        box/.style={draw,rounded corners,align=center,minimum width=2.6cm,
+                    minimum height=1.05cm,font=\small},
+        power/.style={-{Stealth[length=2.5mm]},thick},
+        rail/.style={thick}
+    ]
+        \node[box] (battery) at (0,3) {2 pakiety LiPo\\2S szeregowo};
+        \node[box] (relay) at (4,3) {Przekaźnik\\70 A + przełącznik};
+        \node[box] (esc) at (8,3) {ESC\\40 A};
+        \node[box] (motor) at (12,3) {Silnik\\BLDC};
+        \draw[power] (battery) -- (relay);
+        \draw[power] (relay) -- (esc);
+        \draw[power] (esc) -- (motor);
+
+        \node[box] (ubec) at (8,1) {UBEC z ESC\\5 V / 5 A};
+        \node[box] (bus) at (12,1) {Rozdział zasilania\\5 V};
+        \draw[power] (esc) -- (ubec);
+        \draw[power] (ubec) -- (bus);
+
+        \node[box] (esp) at (4,-1) {ESP32};
+        \node[box] (rx) at (8,-1) {Odbiornik RC};
+        \node[box] (servo) at (12,-1) {Serwo MG995};
+        \draw[rail] (bus.south) -- ++(0,-0.65) coordinate (junction);
+        \draw[rail] (esp.north |- junction) -- (servo.north |- junction);
+        \draw[power] (esp.north |- junction) -- (esp.north);
+        \draw[power] (rx.north |- junction) -- (rx.north);
+        \draw[power] (servo.north |- junction) -- (servo.north);
+        \node[font=\small,anchor=west] at (12.25,0.2) {wspólna linia 5 V};
+    \end{tikzpicture}%
+    }
+    \caption{Funkcjonalny schemat zasilania elektroniki i napędu}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.88\textwidth}{!}{%
+    \begin{tikzpicture}[
+        box/.style={draw,rounded corners,align=center,minimum width=3.2cm,
+                    minimum height=1.1cm,font=\small},
+        signal/.style={-{Stealth[length=2.5mm]},thick}
+    ]
+        \node[box] (receiver) at (0,0) {Odbiornik RC\\kanały steru, gazu, kierunku};
+        \node[box] (esp) at (5,0) {ESP32\\GPIO 33, 32, 34 -- wejścia};
+        \node[box] (esc) at (10,1.8) {ESC\\GPIO 26 -- gaz\\GPIO 27 -- kierunek};
+        \node[box] (servo) at (10,-1.8) {Serwo MG995\\GPIO 25 -- ster};
+        \draw[signal] (receiver) -- (esp);
+        \draw[signal] (esp.east) -- ++(1.2,0) |- (esc.west);
+        \draw[signal] (esp.east) -- ++(1.2,0) |- (servo.west);
+    \end{tikzpicture}%
+    }
+    \caption{Połączenia sygnałowe pomiędzy odbiornikiem, ESP32, ESC i serwem}
+\end{figure}
+
+\subsection{Połączenia z ESP32}
+W naszym kodzie sterującym przypisaliśmy następujące piny:
+\begin{itemize}
+    \item GPIO 25 -- sygnał serwa steru,
+    \item GPIO 26 -- sygnał gazu do ESC,
+    \item GPIO 27 -- sygnał przełączania kierunku pracy napędu,
+    \item GPIO 33 -- kanał steru z odbiornika RC,
+    \item GPIO 32 -- kanał gazu z odbiornika RC,
+    \item GPIO 34 -- kanał przełącznika kierunku z odbiornika RC.
+\end{itemize}
+Ustawiliśmy sygnały PWM serwa i regulatora na częstotliwość 50 Hz. Całą
+elektronikę pokładową -- ESP32, odbiornik RC i serwo -- zasilaliśmy z linii
+5 V UBEC w ESC (do 5 A). Akumulatorami zasilaliśmy tor mocy napędu przez
+wyłącznik przekaźnikowy.
+
+\section{Oprogramowanie sterujące}
+Napisaliśmy program dla ESP32 z wykorzystaniem biblioteki
+\texttt{ESP32Servo}. Mierzyliśmy w nim sygnały trzech kanałów odbiornika za
+pomocą przerwań na zboczach impulsów. W programie zaimplementowaliśmy:
+\begin{itemize}
+    \item przeliczanie położenia drążka na sygnał sterujący serwem; martwą
+          strefą wokół środka ograniczamy drobne ruchy steru,
+    \item płynną zmianę położenia serwa, ograniczając krok do
+          120~\textmu s co 10 ms,
+    \item uzbrajanie napędu po uruchomieniu, gdy pozostawiamy gaz w pozycji
+          minimalnej,
+    \item zatrzymywanie wyjścia ESC na 300 ms przed zmianą kierunku,
+    \item reakcję awaryjną na utratę sygnału: po utracie kanału steru
+          ustawiamy ster w położeniu neutralnym, po utracie kanału gazu
+          zatrzymujemy napęd, a po utracie kanału kierunku przywracamy
+          tryb jazdy do przodu,
+    \item diagnostykę kanałów i wyjść, którą wypisujemy przez port szeregowy.
+\end{itemize}
+Za aktualny uznawaliśmy impuls odebrany w ciągu ostatnich 100 ms. Dzięki temu
+ograniczaliśmy ryzyko pozostawienia ostatniego polecenia po utracie łączności
+z nadajnikiem. Mechanizm ten nie zastępował jednak sprawdzenia działania
+całego systemu failsafe w warunkach eksploatacyjnych.
+
+\section{Montaż i uruchomienie}
+Elektronikę zmontowaliśmy częściowo na lutowanej płytce stykowej oraz przy
+użyciu przewodów z końcówkami goldpin. Połączyliśmy ESC z silnikiem BLDC,
+a serwo MG995 z płetwą sterową. Sygnały z odbiornika Reely doprowadziliśmy
+do ESP32. Zasilaliśmy układ z dwóch pakietów LiPo opisanych w tabeli.
+
+\section{Skład zespołu}
+\textbf{Kacper Ślusarczyk} - LIDER
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.8cm}
+        >{\raggedright\arraybackslash}p{4.5cm}X}
+        \toprule
+        \textbf{Lp.} & \textbf{Członek zespołu}  & \textbf{Rola i zadania} \\
+        \midrule
+        1 &Piotr Podkański\rule{0pt}{1.5em}  &Główny kompozyt i mechanik, kierownik zespołu, tworzenie kadłubu i realizacja giętkiego wału \\
+        2 &Maciej Szewczuk \rule{0pt}{1.5em}  & Podłączanie elektroniki, w tym ESC, silnika BLDC, włącznika, ogromna pomoc z tworzeniem kompozytu \\
+        3 &Filip Będkowski \rule{0pt}{1.5em}  & Pomoc z podłączniem elektroniki, programowanie esp32, duża pomoc z tworzeniem kompozytu  \\
+        4 &Marcin Gryszka \rule{0pt}{1.5em}  & Pomoc z tworzeniem kompozytu \\
+        5 &Mikołaj Drąg \rule{0pt}{1.5em}  & Pomoc z tworzeniem kompozytu i projektowaniem CAD\\
+        6 &Maja Łoziak \rule{0pt}{1.5em}  & Media, stworzenie tiktoków, pomoc w prezentacji\\
+        7 &Marysia Grabowska \rule{0pt}{1.5em}  & Tworzenie prezentacji\\
+        8 &Jagoda Borodziuk \rule{0pt}{1.5em}  & Pomoc z komunikacją między odbiornikiem RC a esp32\\
+        \bottomrule
+    \end{tabularx}
+    \caption{Skład naszego zespołu}
+\end{table}
+
+\clearpage
+\section{Wydatki projektu}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.8cm}X
+        >{\centering\arraybackslash}p{1.2cm}
+        >{\raggedleft\arraybackslash}p{2.8cm}
+        >{\raggedleft\arraybackslash}p{2.5cm}}
+        \toprule
+        \textbf{Lp.} & \textbf{Element / wydatek} & \textbf{}
+        & \textbf{Cena [zł]} & \textbf{} \\
+        \midrule
+        1 & Silnik KAVAN C3536-1250 \rule{0pt}{1.5em} & & 125,99 & \\
+        2 & TOWER PRO SERWO MG 995 DIGITAL \rule{0pt}{1.5em} & & 21,99 & \\
+        \midrule
+        \multicolumn{4}{r}{\textbf{Suma wydatków}} & 147,98 \rule{2cm}{0.4pt} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Tabela kosztów projektu}
+\end{table}
+
+\section{Osoby, które nam pomagały}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=0.9\linewidth,height=3.6cm,keepaspectratio]
+            {profilowe/zuzanna_bartowiak.jpeg}
+        \par\vspace{0.4em}
+        \textbf{Zuzia Bartowiak}\par
+        \rule{0.95\linewidth}{0.4pt}\par\vspace{0.4em}
+        \textbf{Pomoc w spawaniu giętkiego wału}\par
+        \rule{0.95\linewidth}{0.4pt}\par\vspace{0.5em}
+        \rule{0.95\linewidth}{0.4pt}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=0.9\linewidth,height=3.6cm,keepaspectratio]
+            {profilowe/piotr_pilecki.jpeg}
+        \par\vspace{0.4em}
+        \textbf{Piotrek Pilecki}\par
+        \rule{0.95\linewidth}{0.4pt}\par\vspace{0.4em}
+        \textbf{Toczenie}\par
+        \rule{0.95\linewidth}{0.4pt}\par\vspace{0.5em}
+        \rule{0.95\linewidth}{0.4pt}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=0.9\linewidth,height=3.6cm,keepaspectratio]
+            {profilowe/kamil_zajac.jpeg}
+        \par\vspace{0.4em}
+        \textbf{Kamil Zając}\par
+        \rule{0.95\linewidth}{0.4pt}\par\vspace{0.4em}
+        \textbf{Rady koncepcyjne i mocowanie giętkiego wału}\par
+        \rule{0.95\linewidth}{0.4pt}\par\vspace{0.5em}
+        \rule{0.95\linewidth}{0.4pt}
+    \end{minipage}
+    \caption{Osoby wspierające nasz projekt}
+\end{figure}
+
+\end{document}
