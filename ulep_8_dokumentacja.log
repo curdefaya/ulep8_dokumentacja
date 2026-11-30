@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.18)  30 NOV 2026 17:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.18)  30 NOV 2026 17:31
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -579,28 +579,45 @@ File: src/kadlub_b_gora.jpeg Graphic file (type jpg)
 <use src/kadlub_b_gora.jpeg>
 Package pdftex.def Info: src/kadlub_b_gora.jpeg  used on input line 80.
 (pdftex.def)             Requested size: 438.62866pt x 140.46234pt.
-<src/kadlub_b_bok.jpeg, id=91, 1056.94875pt x 329.23pt>
+<src/kadlub_b_przekroj.jpeg, id=91, 1304.875pt x 643.40375pt>
+File: src/kadlub_b_przekroj.jpeg Graphic file (type jpg)
+<use src/kadlub_b_przekroj.jpeg>
+Package pdftex.def Info: src/kadlub_b_przekroj.jpeg  used on input line 86.
+(pdftex.def)             Requested size: 438.62866pt x 216.28035pt.
+ [2 <./src/kadlub_b.jpeg> <./src/kadlub_b_gora.jpeg>]
+<src/kadlub_s_bok.jpeg, id=98, 1245.65375pt x 317.185pt>
+File: src/kadlub_s_bok.jpeg Graphic file (type jpg)
+<use src/kadlub_s_bok.jpeg>
+Package pdftex.def Info: src/kadlub_s_bok.jpeg  used on input line 98.
+(pdftex.def)             Requested size: 438.62866pt x 111.68913pt.
+<src/kadlub_s_przekroj.jpeg, id=99, 1074.0125pt x 405.515pt>
+File: src/kadlub_s_przekroj.jpeg Graphic file (type jpg)
+<use src/kadlub_s_przekroj.jpeg>
+Package pdftex.def Info: src/kadlub_s_przekroj.jpeg  used on input line 104.
+(pdftex.def)             Requested size: 438.62866pt x 165.61252pt.
+ [3 <./src/kadlub_b_przekroj.jpeg> <./src/kadlub_s_bok.jpeg> <./src/kadlub_s_przekroj.jpeg>]
+<src/kadlub_b_bok.jpeg, id=108, 1056.94875pt x 329.23pt>
 File: src/kadlub_b_bok.jpeg Graphic file (type jpg)
 <use src/kadlub_b_bok.jpeg>
-Package pdftex.def Info: src/kadlub_b_bok.jpeg  used on input line 98.
+Package pdftex.def Info: src/kadlub_b_bok.jpeg  used on input line 118.
 (pdftex.def)             Requested size: 401.2978pt x 124.99817pt.
- [2 <./src/kadlub_b.jpeg> <./src/kadlub_b_gora.jpeg>] [3 <./src/kadlub_b_bok.jpeg>] [4] [5]
-<profilowe/zuzanna_bartowiak.jpeg, id=119, 200.75pt x 200.75pt>
+ [4 <./src/kadlub_b_bok.jpeg>] [5] [6]
+<profilowe/zuzanna_bartowiak.jpeg, id=130, 200.75pt x 200.75pt>
 File: profilowe/zuzanna_bartowiak.jpeg Graphic file (type jpg)
 <use profilowe/zuzanna_bartowiak.jpeg>
-Package pdftex.def Info: profilowe/zuzanna_bartowiak.jpeg  used on input line 282.
+Package pdftex.def Info: profilowe/zuzanna_bartowiak.jpeg  used on input line 302.
 (pdftex.def)             Requested size: 102.43321pt x 102.43321pt.
-<profilowe/piotr_pilecki.jpeg, id=120, 200.75pt x 200.75pt>
+<profilowe/piotr_pilecki.jpeg, id=131, 200.75pt x 200.75pt>
 File: profilowe/piotr_pilecki.jpeg Graphic file (type jpg)
 <use profilowe/piotr_pilecki.jpeg>
-Package pdftex.def Info: profilowe/piotr_pilecki.jpeg  used on input line 293.
+Package pdftex.def Info: profilowe/piotr_pilecki.jpeg  used on input line 313.
 (pdftex.def)             Requested size: 102.43321pt x 102.43321pt.
-<profilowe/kamil_zajac.jpeg, id=121, 200.75pt x 199.74625pt>
+<profilowe/kamil_zajac.jpeg, id=132, 200.75pt x 199.74625pt>
 File: profilowe/kamil_zajac.jpeg Graphic file (type jpg)
 <use profilowe/kamil_zajac.jpeg>
-Package pdftex.def Info: profilowe/kamil_zajac.jpeg  used on input line 304.
+Package pdftex.def Info: profilowe/kamil_zajac.jpeg  used on input line 324.
 (pdftex.def)             Requested size: 102.94476pt x 102.43004pt.
- [6
+ [7
 
  <./profilowe/zuzanna_bartowiak.jpeg> <./profilowe/piotr_pilecki.jpeg> <./profilowe/kamil_zajac.jpeg>] (./ulep_8_dokumentacja.aux)
  ***********
@@ -611,18 +628,18 @@ Package rerunfilecheck Info: File `ulep_8_dokumentacja.out' has not changed.
 (rerunfilecheck)             Checksum: 03599CDFA0AC9E91C830118814BC472E;2025.
  ) 
 Here is how much of TeX's memory you used:
- 22330 strings out of 469480
- 415709 string characters out of 5470002
+ 22355 strings out of 469480
+ 416394 string characters out of 5470002
  828120 words of memory out of 5000000
- 50588 multiletter control sequences out of 15000+600000
+ 50609 multiletter control sequences out of 15000+600000
  638831 words of font info for 61 fonts, out of 8000000 for 9000
  34 hyphenation exceptions out of 8191
  84i,12n,94p,486b,779s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1095.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1200.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1440.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1728.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx2074.600pk>
-Output written on ulep_8_dokumentacja.pdf (7 pages, 444221 bytes).
+Output written on ulep_8_dokumentacja.pdf (8 pages, 621108 bytes).
 PDF statistics:
- 515 PDF objects out of 1000 (max. 8388607)
- 151 compressed objects within 2 object streams
- 29 named destinations out of 1000 (max. 500000)
- 164 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 526 PDF objects out of 1000 (max. 8388607)
+ 158 compressed objects within 2 object streams
+ 33 named destinations out of 1000 (max. 500000)
+ 179 words of extra memory for PDF output out of 10000 (max. 10000000)
 
