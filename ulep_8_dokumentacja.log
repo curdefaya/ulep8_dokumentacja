@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.9)  30 NOV 2026 17:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.9)  30 NOV 2026 18:03
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -610,17 +610,17 @@ Package pdftex.def Info: src/kadlub_b_bok.jpeg  used on input line 117.
 <profilowe/zuzanna_bartowiak.jpeg, id=131, 200.75pt x 200.75pt>
 File: profilowe/zuzanna_bartowiak.jpeg Graphic file (type jpg)
 <use profilowe/zuzanna_bartowiak.jpeg>
-Package pdftex.def Info: profilowe/zuzanna_bartowiak.jpeg  used on input line 301.
+Package pdftex.def Info: profilowe/zuzanna_bartowiak.jpeg  used on input line 302.
 (pdftex.def)             Requested size: 102.43321pt x 102.43321pt.
 <profilowe/piotr_pilecki.jpeg, id=132, 200.75pt x 200.75pt>
 File: profilowe/piotr_pilecki.jpeg Graphic file (type jpg)
 <use profilowe/piotr_pilecki.jpeg>
-Package pdftex.def Info: profilowe/piotr_pilecki.jpeg  used on input line 312.
+Package pdftex.def Info: profilowe/piotr_pilecki.jpeg  used on input line 313.
 (pdftex.def)             Requested size: 102.43321pt x 102.43321pt.
 <profilowe/kamil_zajac.jpeg, id=133, 200.75pt x 199.74625pt>
 File: profilowe/kamil_zajac.jpeg Graphic file (type jpg)
 <use profilowe/kamil_zajac.jpeg>
-Package pdftex.def Info: profilowe/kamil_zajac.jpeg  used on input line 323.
+Package pdftex.def Info: profilowe/kamil_zajac.jpeg  used on input line 324.
 (pdftex.def)             Requested size: 102.94476pt x 102.43004pt.
  [7
 
@@ -641,7 +641,7 @@ Here is how much of TeX's memory you used:
  34 hyphenation exceptions out of 8191
  84i,12n,94p,486b,779s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx2074.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on ulep_8_dokumentacja.pdf (8 pages, 540571 bytes).
+Output written on ulep_8_dokumentacja.pdf (8 pages, 540722 bytes).
 PDF statistics:
  187 PDF objects out of 1000 (max. 8388607)
  148 compressed objects within 2 object streams

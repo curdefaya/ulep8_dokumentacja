@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796057579.34493 "/home/fbedkowski/Documents/ulep8_dokumentacja/ulep_8_dokumentacja.tex" "ulep_8_dokumentacja.pdf" "ulep_8_dokumentacja" 1796057580.39128 0
-  "/home/fbedkowski/Documents/ulep8_dokumentacja/ulep_8_dokumentacja.tex" 1796057579.0993 13819 1499bffb8c1837a08abc6a902d799aab ""
+["pdflatex"] 1796058188.31364 "/home/fbedkowski/Documents/ulep8_dokumentacja/ulep_8_dokumentacja.tex" "ulep_8_dokumentacja.pdf" "ulep_8_dokumentacja" 1796058189.39824 0
+  "/home/fbedkowski/Documents/ulep8_dokumentacja/ulep_8_dokumentacja.tex" 1796058188.07318 14009 1152d86e9bac1422db6873887acd8a1f ""
   "/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1775415801 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1775415801 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texmf-dist/fonts/tfm/jknappen/ec/ecbx1095.tfm" 1775415801 3584 21b378cca2e40816b0e6d74a4dc98f04 ""
@@ -173,10 +173,10 @@
   "src/kadlub_real.jpeg" 1796057493.9292 24014 d8806d1190f335624f1850acda0d353c ""
   "src/kadlub_s_bok.jpeg" 1796057358.9263 18291 2da9e2204dcb12b461d0ef245ce91b86 ""
   "src/kadlub_s_przekroj.jpeg" 1796057358.9263 56194 47286a7b1ac7dd512e83a49ea090ece6 ""
-  "ulep_8_dokumentacja.aux" 1796057580.28926 3635 e745d6fbd6124486b21506f08ddf0e6c "pdflatex"
-  "ulep_8_dokumentacja.out" 1796057580.29045 2025 03599cdfa0ac9e91c830118814bc472e "pdflatex"
-  "ulep_8_dokumentacja.tex" 1796057579.0993 13819 1499bffb8c1837a08abc6a902d799aab ""
-  "ulep_8_dokumentacja.toc" 1796057580.29045 1024 b9a8879ea8a55ce5ac3ae6ad72ddad91 "pdflatex"
+  "ulep_8_dokumentacja.aux" 1796058189.2933 3635 e745d6fbd6124486b21506f08ddf0e6c "pdflatex"
+  "ulep_8_dokumentacja.out" 1796058189.2953 2025 03599cdfa0ac9e91c830118814bc472e "pdflatex"
+  "ulep_8_dokumentacja.tex" 1796058188.07318 14009 1152d86e9bac1422db6873887acd8a1f ""
+  "ulep_8_dokumentacja.toc" 1796058189.2953 1024 b9a8879ea8a55ce5ac3ae6ad72ddad91 "pdflatex"
   (generated)
   "ulep_8_dokumentacja.aux"
   "ulep_8_dokumentacja.log"
