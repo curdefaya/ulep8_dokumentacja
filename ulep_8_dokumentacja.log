@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.18)  30 NOV 2026 17:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.9)  30 NOV 2026 17:52
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -547,15 +547,20 @@ Package hyperref Info: Link coloring ON on input line 38.
 \openout4 = `ulep_8_dokumentacja.out'.
 
 Package hyperref Info: Option `pageanchor' set `false' on input line 40.
-<src/kadlub.png, id=56, 782.925pt x 496.10344pt>
-File: src/kadlub.png Graphic file (type png)
-<use src/kadlub.png>
-Package pdftex.def Info: src/kadlub.png  used on input line 56.
-(pdftex.def)             Requested size: 363.96695pt x 230.63272pt.
+<src/kadlub_b_full.jpeg, id=56, 969.6225pt x 456.70625pt>
+File: src/kadlub_b_full.jpeg Graphic file (type jpg)
+<use src/kadlub_b_full.jpeg>
+Package pdftex.def Info: src/kadlub_b_full.jpeg  used on input line 56.
+(pdftex.def)             Requested size: 466.62503pt x 219.78793pt.
+<src/kadlub_real.jpeg, id=57, 884.30376pt x 271.0125pt>
+File: src/kadlub_real.jpeg Graphic file (type jpg)
+<use src/kadlub_real.jpeg>
+Package pdftex.def Info: src/kadlub_real.jpeg  used on input line 57.
+(pdftex.def)             Requested size: 466.62503pt x 143.00735pt.
  [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./src/kadlub.png>]
-Package hyperref Info: Option `pageanchor' set `true' on input line 61.
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./src/kadlub_b_full.jpeg> <./src/kadlub_real.jpeg>]
+Package hyperref Info: Option `pageanchor' set `true' on input line 62.
  (./ulep_8_dokumentacja.toc<<ot1.cmap>><<oml.cmap>><<oms.cmap>>
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <10.95> on input line 4.
@@ -569,53 +574,53 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 \openout5 = `ulep_8_dokumentacja.toc'.
 
  [1]
-<src/kadlub_b.jpeg, id=89, 969.6225pt x 456.70625pt>
+<src/kadlub_b.jpeg, id=90, 969.6225pt x 456.70625pt>
 File: src/kadlub_b.jpeg Graphic file (type jpg)
 <use src/kadlub_b.jpeg>
-Package pdftex.def Info: src/kadlub_b.jpeg  used on input line 74.
+Package pdftex.def Info: src/kadlub_b.jpeg  used on input line 73.
 (pdftex.def)             Requested size: 419.95967pt x 197.80844pt.
-<src/kadlub_b_gora.jpeg, id=90, 1046.91125pt x 335.2525pt>
+<src/kadlub_b_gora.jpeg, id=91, 1046.91125pt x 335.2525pt>
 File: src/kadlub_b_gora.jpeg Graphic file (type jpg)
 <use src/kadlub_b_gora.jpeg>
-Package pdftex.def Info: src/kadlub_b_gora.jpeg  used on input line 80.
+Package pdftex.def Info: src/kadlub_b_gora.jpeg  used on input line 79.
 (pdftex.def)             Requested size: 438.62866pt x 140.46234pt.
-<src/kadlub_b_przekroj.jpeg, id=91, 1304.875pt x 643.40375pt>
+<src/kadlub_b_przekroj.jpeg, id=92, 1304.875pt x 643.40375pt>
 File: src/kadlub_b_przekroj.jpeg Graphic file (type jpg)
 <use src/kadlub_b_przekroj.jpeg>
-Package pdftex.def Info: src/kadlub_b_przekroj.jpeg  used on input line 86.
+Package pdftex.def Info: src/kadlub_b_przekroj.jpeg  used on input line 85.
 (pdftex.def)             Requested size: 438.62866pt x 216.28035pt.
  [2 <./src/kadlub_b.jpeg> <./src/kadlub_b_gora.jpeg>]
-<src/kadlub_s_bok.jpeg, id=98, 1245.65375pt x 317.185pt>
+<src/kadlub_s_bok.jpeg, id=99, 1245.65375pt x 317.185pt>
 File: src/kadlub_s_bok.jpeg Graphic file (type jpg)
 <use src/kadlub_s_bok.jpeg>
-Package pdftex.def Info: src/kadlub_s_bok.jpeg  used on input line 98.
+Package pdftex.def Info: src/kadlub_s_bok.jpeg  used on input line 97.
 (pdftex.def)             Requested size: 438.62866pt x 111.68913pt.
-<src/kadlub_s_przekroj.jpeg, id=99, 1074.0125pt x 405.515pt>
+<src/kadlub_s_przekroj.jpeg, id=100, 1074.0125pt x 405.515pt>
 File: src/kadlub_s_przekroj.jpeg Graphic file (type jpg)
 <use src/kadlub_s_przekroj.jpeg>
-Package pdftex.def Info: src/kadlub_s_przekroj.jpeg  used on input line 104.
+Package pdftex.def Info: src/kadlub_s_przekroj.jpeg  used on input line 103.
 (pdftex.def)             Requested size: 438.62866pt x 165.61252pt.
  [3 <./src/kadlub_b_przekroj.jpeg> <./src/kadlub_s_bok.jpeg> <./src/kadlub_s_przekroj.jpeg>]
-<src/kadlub_b_bok.jpeg, id=108, 1056.94875pt x 329.23pt>
+<src/kadlub_b_bok.jpeg, id=109, 1056.94875pt x 329.23pt>
 File: src/kadlub_b_bok.jpeg Graphic file (type jpg)
 <use src/kadlub_b_bok.jpeg>
-Package pdftex.def Info: src/kadlub_b_bok.jpeg  used on input line 118.
+Package pdftex.def Info: src/kadlub_b_bok.jpeg  used on input line 117.
 (pdftex.def)             Requested size: 401.2978pt x 124.99817pt.
- [4 <./src/kadlub_b_bok.jpeg>] [5] [6]
-<profilowe/zuzanna_bartowiak.jpeg, id=130, 200.75pt x 200.75pt>
+ [4 <./src/kadlub_b_bok.jpeg>] [5{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [6]
+<profilowe/zuzanna_bartowiak.jpeg, id=131, 200.75pt x 200.75pt>
 File: profilowe/zuzanna_bartowiak.jpeg Graphic file (type jpg)
 <use profilowe/zuzanna_bartowiak.jpeg>
-Package pdftex.def Info: profilowe/zuzanna_bartowiak.jpeg  used on input line 302.
+Package pdftex.def Info: profilowe/zuzanna_bartowiak.jpeg  used on input line 301.
 (pdftex.def)             Requested size: 102.43321pt x 102.43321pt.
-<profilowe/piotr_pilecki.jpeg, id=131, 200.75pt x 200.75pt>
+<profilowe/piotr_pilecki.jpeg, id=132, 200.75pt x 200.75pt>
 File: profilowe/piotr_pilecki.jpeg Graphic file (type jpg)
 <use profilowe/piotr_pilecki.jpeg>
-Package pdftex.def Info: profilowe/piotr_pilecki.jpeg  used on input line 313.
+Package pdftex.def Info: profilowe/piotr_pilecki.jpeg  used on input line 312.
 (pdftex.def)             Requested size: 102.43321pt x 102.43321pt.
-<profilowe/kamil_zajac.jpeg, id=132, 200.75pt x 199.74625pt>
+<profilowe/kamil_zajac.jpeg, id=133, 200.75pt x 199.74625pt>
 File: profilowe/kamil_zajac.jpeg Graphic file (type jpg)
 <use profilowe/kamil_zajac.jpeg>
-Package pdftex.def Info: profilowe/kamil_zajac.jpeg  used on input line 324.
+Package pdftex.def Info: profilowe/kamil_zajac.jpeg  used on input line 323.
 (pdftex.def)             Requested size: 102.94476pt x 102.43004pt.
  [7
 
@@ -628,18 +633,18 @@ Package rerunfilecheck Info: File `ulep_8_dokumentacja.out' has not changed.
 (rerunfilecheck)             Checksum: 03599CDFA0AC9E91C830118814BC472E;2025.
  ) 
 Here is how much of TeX's memory you used:
- 22355 strings out of 469480
- 416394 string characters out of 5470002
+ 22364 strings out of 469480
+ 416669 string characters out of 5470003
  828120 words of memory out of 5000000
- 50609 multiletter control sequences out of 15000+600000
+ 50616 multiletter control sequences out of 15000+600000
  638831 words of font info for 61 fonts, out of 8000000 for 9000
  34 hyphenation exceptions out of 8191
  84i,12n,94p,486b,779s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1095.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1200.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1440.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1728.600pk> </home/fbedkowski/.texlive/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx2074.600pk>
-Output written on ulep_8_dokumentacja.pdf (8 pages, 621108 bytes).
+</usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx2074.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on ulep_8_dokumentacja.pdf (8 pages, 540571 bytes).
 PDF statistics:
- 526 PDF objects out of 1000 (max. 8388607)
- 158 compressed objects within 2 object streams
+ 187 PDF objects out of 1000 (max. 8388607)
+ 148 compressed objects within 2 object streams
  33 named destinations out of 1000 (max. 500000)
- 179 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 184 words of extra memory for PDF output out of 10000 (max. 10000000)
 
